@@ -2,7 +2,7 @@
 // Adapted from the pegboard repo's pipeline (same Cloudflare setup).
 // Makes sure the Cloudflare Pages project exists before the pipeline deploys to it.
 // On the very first deploy it creates the project, with "main" as the production branch.
-// It also reports the project's public address (e.g. https://dino-run.pages.dev) for later steps.
+// It also reports the project's public address (e.g. https://dino-run-9p9.pages.dev) for later steps.
 //
 // Needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   Optional: PAGES_PROJECT (default "dino-run")
 import { appendFile } from 'node:fs/promises';

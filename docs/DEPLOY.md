@@ -5,12 +5,12 @@ Same design as the pegboard repo's pipeline, with two environments instead of th
 ```
  your laptop                GitHub                          Cloudflare Pages (project "dino-run")
  ───────────   push   ┌───────────────┐  tests pass
- feature/xyz ───────▶ │ PR → develop  │ ────────────▶  dev         https://dev.dino-run.pages.dev
+ feature/xyz ───────▶ │ PR → develop  │ ────────────▶  dev         https://dev.dino-run-9p9.pages.dev
                       └───────────────┘
                       ┌───────────────┐  tests pass
                       │ PR → main     │ ────────────▶  (you click "Approve")
                       └───────────────┘                    ▼
-                                                       production  https://dino-run.pages.dev
+                                                       production  https://dino-run-9p9.pages.dev
                                                                    https://games.dino.pegboard.page
                                                                      ▲ one CNAME record at your DNS provider (step 7)
 ```
@@ -72,10 +72,10 @@ The GitHub Pages workflow is gone, so `pallanagendra.github.io/Dino-run` no long
 
 ## 6. First deploys
 
-1. **Dev:** merge the pipeline pull request into `develop`. **Actions → Deploy** runs **test → dev**. The run's summary shows the address, normally `https://dev.dino-run.pages.dev`.
-   - If the name `dino-run` was already taken on `pages.dev`, Cloudflare adds a suffix, and the summary shows the real one.
+1. **Dev:** merge the pipeline pull request into `develop`. **Actions → Deploy** runs **test → dev**. The run's summary shows the address, normally `https://dev.dino-run-9p9.pages.dev`.
+   - The name `dino-run` was already taken on `pages.dev`, so Cloudflare named the project's address `dino-run-9p9.pages.dev`. That's the address used throughout this guide.
    - On a brand-new project, the dev address can take a few minutes to get its HTTPS certificate. If the smoke test times out, wait 10 minutes and click **Re-run failed jobs**.
-2. **Production:** open a pull request **develop → main** and merge it. The run pauses at **production: Waiting for review**. Click **Review deployments → production → Approve and deploy**. You'll get `https://dino-run.pages.dev`.
+2. **Production:** open a pull request **develop → main** and merge it. The run pauses at **production: Waiting for review**. Click **Review deployments → production → Approve and deploy**. You'll get `https://dino-run-9p9.pages.dev`.
 
 ## 7. Put production on games.dino.pegboard.page
 
@@ -84,7 +84,7 @@ Do these in this order:
 1. **Tell Cloudflare first:** dashboard → **Workers & Pages** → `dino-run` → **Custom domains** → **Set up a custom domain** → `games.dino.pegboard.page` → **Continue**.
 2. **Add the DNS record** where `pegboard.page` is managed (for example Hostinger: hPanel → Domains → pegboard.page → DNS / Nameservers):
    - Delete any existing record named `games.dino`.
-   - Add **Type** `CNAME`, **Name** `games.dino`, **Target** `dino-run.pages.dev` (exactly what Cloudflare showed), and leave **TTL** at the default.
+   - Add **Type** `CNAME`, **Name** `games.dino`, **Target** `dino-run-9p9.pages.dev` (exactly what Cloudflare showed), and leave **TTL** at the default.
 3. **Wait** for the custom domain to show **Active** in Cloudflare. That's usually minutes, at most 24 hours, and Cloudflare issues the HTTPS certificate automatically. `.page` domains only work over HTTPS, so the address won't open before then.
 4. **Tell the pipeline the public address:** GitHub → **Settings → Environments → production → Environment variables → Add variable**: `SITE_URL` = `https://games.dino.pegboard.page`.
 5. **Redeploy production:** **Actions → Redeploy → Run workflow** → branch `main` → environment `production` → approve. The smoke test now checks your domain, and the build adds a canonical link and `sitemap.xml`.

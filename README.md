@@ -2,7 +2,7 @@
 
 A calm 2D runner for kids and grown-ups. A friendly dino runs through a meadow, hops striped hurdles and catches golden stars, while the sky slowly turns from day to sunset to night and back.
 
-**▶ Play it in your browser:** https://games.dino.pegboard.page (production) · https://dev.dino-run.pages.dev (dev, the latest work in progress)
+**▶ Play it in your browser:** https://games.dino.pegboard.page (production) · https://dev.dino-run-9p9.pages.dev (dev, the latest work in progress)
 
 The whole game is one HTML5 canvas file (`www/index.html`) with no external assets: graphics are drawn in code and every sound is synthesized. [Capacitor](https://capacitorjs.com) wraps it as a native iOS app and a native Android app.
 
@@ -84,7 +84,7 @@ npx cap sync           # copies www/index.html into both native apps
 Hosted on Cloudflare Pages, with the same pipeline design as the pegboard repo:
 
 ```
-feature/* ──PR──▶ develop ──▶ CI ──▶ dev          https://dev.dino-run.pages.dev
+feature/* ──PR──▶ develop ──▶ CI ──▶ dev          https://dev.dino-run-9p9.pages.dev
                      └──PR──▶ main ──▶ CI ──approve──▶ production  https://games.dino.pegboard.page
 ```
 

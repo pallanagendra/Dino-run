@@ -7,7 +7,12 @@
     "sync": "cap sync",
     "android": "cap sync android && cap open android",
     "ios": "cap sync ios && cap open ios",
-    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor '#7ec8f7' --iconBackgroundColorDark '#1b2347' --splashBackgroundColor '#7ec8f7' --splashBackgroundColorDark '#1b2347'"
+    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor '#7ec8f7' --iconBackgroundColorDark '#1b2347' --splashBackgroundColor '#7ec8f7' --splashBackgroundColorDark '#1b2347'",
+    "web:build": "node scripts/web-build.mjs",
+    "web:check": "node scripts/web-check.mjs",
+    "web:dev": "node scripts/web-build.mjs && node scripts/web-serve.mjs",
+    "web:verify": "node scripts/web-build.mjs && node scripts/web-check.mjs && node --test \"tests/*.test.mjs\"",
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",

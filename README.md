@@ -27,6 +27,9 @@ The whole game is one HTML5 canvas file (`www/index.html`) with no external asse
   | 25 s | Buzzy bee (flies at head height) | **Stay on the ground** and run under; a row of stars waits under it |
   | 35 s | Stacked hay bales (tall) | Hold the jump, or double jump |
 
+- **Pick the weather** on the start screen: **Mixed** (the default) changes it as you run; **Sunny**, **Rain** or **Snow** keep that weather the whole game. The choice is saved.
+- **In Mixed, the weather changes as you run**, every 30–45 seconds, on top of the day → sunset → night → dawn sky: sunshine, a rain shower (grey sky, rain, splashes, puddles and a soft rain sound), a snowy winter (snow on the hills, trees and obstacles, falling snow, the odd snowman), or rain and snow together. A short banner announces each change. The start screen previews them too. Gameplay is the same in every weather.
+- **Obstacles have a dark outline** and a firm shadow (the scenery never does), so they stand out in any light or weather.
 - **3 hearts.** Bumping an obstacle costs a heart and gives a short "blink" safety window. Hurdles, cones and pots tip over, bales and logs wobble, and the bee buzzes away. A pink heart sometimes floats in to refill one.
 - **Score** = distance + 10 per star. Catching stars in a row plays a rising chime.
 - Speed rises gently and caps at a calm maximum. Best score, sound and music settings are saved on the device.

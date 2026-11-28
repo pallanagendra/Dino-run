@@ -1,6 +1,8 @@
 # Publishes the playable game (www/) to GitHub Pages:
 #   https://pallanagendra.github.io/Dino-run/
 # Runs on every push to main that changes the game, or on demand from the Actions tab.
+# Keep this as the only Pages workflow: GitHub's "Static HTML" starter (static.yml)
+# publishes the whole repo instead of just the game in www/.
 name: Deploy game to GitHub Pages
 
 on:

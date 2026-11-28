@@ -2,7 +2,7 @@
 
 A calm 2D runner for kids and grown-ups. A friendly dino runs through a meadow, hops striped hurdles and catches golden stars, while the sky slowly turns from day to sunset to night and back.
 
-**▶ Play it in your browser:** https://pallanagendra.github.io/Dino-run/ (updates automatically when `main` changes).
+**▶ Play it in your browser:** https://games.dino.pegboard.page (production) · https://dev.dino-run.pages.dev (dev, the latest work in progress)
 
 The whole game is one HTML5 canvas file (`www/index.html`) with no external assets: graphics are drawn in code and every sound is synthesized. [Capacitor](https://capacitorjs.com) wraps it as a native iOS app and a native Android app.
 
@@ -34,7 +34,9 @@ The whole game is one HTML5 canvas file (`www/index.html`) with no external asse
 ## Project layout
 
 ```
-www/index.html          the game (edit this one file)
+www/index.html          the game (edit this one file); also bundled into the apps
+scripts/web-*.mjs       web build, checks and local preview (see docs/DEPLOY.md)
+.github/workflows/      CI, deploy pipeline (dev + production), manual redeploy/rollback
 capacitor.config.json   app id, name and background colour
 android/                native Android Studio project
 ios/                    native Xcode project (Swift Package Manager, no CocoaPods)
@@ -77,9 +79,28 @@ In Xcode, select the **App** target → **Signing & Capabilities**, choose your 
 npx cap sync           # copies www/index.html into both native apps
 ```
 
-### Web version (GitHub Pages)
+### Web version: dev and production
 
-Every push to `main` that changes `www/` redeploys the browser version through `.github/workflows/pages.yml`. You can also run it by hand from the repo's **Actions** tab → *Deploy game to GitHub Pages* → **Run workflow**. One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+Hosted on Cloudflare Pages, with the same pipeline design as the pegboard repo:
+
+```
+feature/* ──PR──▶ develop ──▶ CI ──▶ dev          https://dev.dino-run.pages.dev
+                     └──PR──▶ main ──▶ CI ──approve──▶ production  https://games.dino.pegboard.page
+```
+
+| | dev | production |
+|---|---|---|
+| Branch | `develop` | `main` |
+| Deploys | automatically | after you click **Approve** |
+| "DEV" badge, `(dev)` in the tab title | yes | no |
+| Search engines | blocked | allowed |
+
+```bash
+npm run web:dev      # build and play it at http://localhost:8080
+npm run web:verify   # the same build, checks and tests the pipeline runs
+```
+
+Roll back or redeploy by hand: **Actions → Redeploy → Run workflow**, then pick the branch or tag and the environment. The one-time setup (Cloudflare keys, GitHub environments, the DNS record) is in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ### Icons and splash screens
 

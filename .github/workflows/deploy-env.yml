@@ -2,8 +2,8 @@
 # then smoke-test the live address. Called by deploy.yml and redeploy.yml.
 #
 # How environments map onto one Cloudflare Pages project ("dino-run"):
-#   dev         → preview branch "dev"     → https://dev.dino-run.pages.dev
-#   production  → production branch "main" → https://dino-run.pages.dev + https://games.dino.pegboard.page
+#   dev         → preview branch "dev"     → https://dev.dino-run-9p9.pages.dev
+#   production  → production branch "main" → https://dino-run-9p9.pages.dev + https://games.dino.pegboard.page
 #
 # Same design as the pegboard repo's pipeline.
 name: Deploy to an environment

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * After a deploy: open the live address and make sure it serves the build we just deployed.
- * Usage: node scripts/smoke.mjs https://dev.dino-run.pages.dev
+ * Usage: node scripts/smoke.mjs https://dev.dino-run-9p9.pages.dev
  * Adapted from the pegboard repo's smoke test.
  *
  * A brand-new Pages project needs a few minutes before dev.<project>.pages.dev gets its

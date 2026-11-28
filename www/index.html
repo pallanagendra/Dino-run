@@ -41,7 +41,7 @@ body{font:16px/1.4 Fredoka,ui-rounded,"SF Pro Rounded","Varela Round",system-ui,
 .ib:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .screen{position:absolute;inset:0;display:none;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px 16px}
 .screen.on{display:flex}
-@media (max-aspect-ratio:1/1){.screen{align-items:center;padding-bottom:34vh}}
+@media (max-aspect-ratio:1/1){.screen{padding-top:max(16px,env(safe-area-inset-top),7vh)}}
 .card{background:var(--paper);border-radius:28px;padding:22px 30px 24px;text-align:center;width:min(400px,100%);box-shadow:0 9px 0 rgba(43,58,85,.10),0 24px 48px rgba(20,30,60,.2);animation:rise .4s ease-out both}
 @keyframes rise{from{transform:translateY(16px);opacity:0}}
 h1{font-size:50px;line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
@@ -60,13 +60,20 @@ h2{font-size:34px;line-height:1.05;margin:0 0 14px;font-weight:700}
 .sw::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;top:-3px;left:9px;background:var(--s);box-shadow:0 0 0 2px #fff}
 .sw[aria-checked=true]{transform:scale(1.1);box-shadow:inset 0 -5px 0 var(--d),0 0 0 3px #fff,0 0 0 6px var(--ink)}
 .sw:focus-visible{outline:3px solid var(--coral);outline-offset:5px}
+.wx{display:flex;justify-content:center;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.wb{font:inherit;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 12px 6px 8px;border-radius:999px;border:0;background:#eef1f6;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.wb svg{width:22px;height:22px;flex:none}
+.wb[aria-checked=true]{background:var(--ink);color:#fff}
+.wb:active{transform:scale(.96)}
+.wb:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .best{margin:14px 0 0;font-size:15px;color:var(--muted)}
 .stats{display:flex;justify-content:center;gap:26px;margin:0 0 18px}
 .stats b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--muted)}
 #hint{position:absolute;left:50%;top:36%;transform:translateX(-50%);padding:9px 18px;border-radius:999px;background:rgba(43,58,85,.55);color:#fff;font-size:16px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s}
 #hint.on{opacity:1}
-@media (max-height:440px){.pick{display:none}.skins{margin-bottom:12px}.sw{width:38px;height:38px}h1{font-size:38px}h2{font-size:28px;margin-bottom:10px}.card{padding:14px 24px 18px}.small{margin-bottom:12px}.best{margin-top:10px}.stats{margin-bottom:12px}}
+@media (max-height:440px){.pick{display:none}.small{display:none}.wx{margin-bottom:12px}.wb{min-height:36px;padding:4px 10px 4px 7px}.skins{margin-bottom:10px}.sw{width:38px;height:38px}h1{font-size:38px}h2{font-size:28px;margin-bottom:10px}.card{padding:14px 24px 18px}.small{margin-bottom:12px}.best{margin-top:10px}.stats{margin-bottom:12px}}
+@media (max-width:460px){.card{padding:20px 18px 22px}.skins{gap:7px}.sw{width:38px;height:38px}.wx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:270px;margin-inline:auto}.wb{justify-content:center}}
 @media (max-width:380px){#hint{font-size:14px}.stats{gap:18px}}
 @media (prefers-reduced-motion:reduce){.card,#score.pop{animation:none}}
 </style>
@@ -95,6 +102,8 @@ h2{font-size:34px;line-height:1.05;margin:0 0 14px;font-weight:700}
       <p class="small" id="howto">Tap to jump · tap again in the air to double jump</p>
       <p class="pick" id="pickLbl">Pick your dino</p>
       <div class="skins" id="skins" role="radiogroup" aria-labelledby="pickLbl"></div>
+      <p class="pick" id="wxLbl">Weather</p>
+      <div class="wx" id="wx" role="radiogroup" aria-labelledby="wxLbl"></div>
       <button class="btn" id="bPlay">Play</button>
       <p class="best" id="mBest" hidden>Best <b id="mBestN">0</b></p>
     </div>
@@ -181,6 +190,9 @@ const WEATHER = {
   sleet: { rain: .6, snow: .7, name: 'Rain and snow!' }
 };
 const MENU_W = ['sun', 'rain', 'snow'];
+const WX_OPTS = [['mixed', 'Mixed'], ['sun', 'Sunny'], ['rain', 'Rain'], ['snow', 'Snow']];
+let WMODE = store.get('weather', 'mixed');
+if (!WX_OPTS.some(([k]) => k === WMODE)) WMODE = 'mixed';
 
 function palAt(p) {
   let i = 0;
@@ -372,7 +384,8 @@ function nextWeather() {
 }
 function stepWeather(dt) {
   G.wT += dt;
-  if (G.wT > G.wDur) setWeather(G.state === 'menu' ? MENU_W[(MENU_W.indexOf(G.weather) + 1) % MENU_W.length] : nextWeather(), G.state === 'play');
+  if (WMODE !== 'mixed') { if (G.weather !== WMODE) setWeather(WMODE, false); }
+  else if (G.wT > G.wDur) setWeather(G.state === 'menu' ? MENU_W[(MENU_W.indexOf(G.weather) + 1) % MENU_W.length] : nextWeather(), G.state === 'play');
   const tg = WEATHER[G.weather], k = Math.min(1, dt * .3);
   W.rain += (tg.rain - W.rain) * k; W.snow += (tg.snow - W.snow) * k;
   if (G.banner && (G.banner.t -= dt) <= 0) G.banner = null;
@@ -960,6 +973,23 @@ elSkins.addEventListener('click', e => {
   sparkle(DX + 8, 40, SK.spike, 8);
 });
 markSkin();
+const WX_ICON = {
+  mixed: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="#ffc93c"/><path d="M7 17a4 4 0 0 1 .5-8 5 5 0 0 1 9.6 1.5A3.3 3.3 0 0 1 17 17z" fill="#c9d6ea"/><path d="M9 19.5l-1 2.2M13.5 19.5l-1 2.2" stroke="#4f8fe0" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="20.5" r="1.4" fill="#9cc8ff"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffc93c"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/></svg>',
+  rain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14a4 4 0 0 1 .4-8 5.2 5.2 0 0 1 10 1.6A3.3 3.3 0 0 1 17 14z" fill="#b7c6de"/><path d="M8 17l-1.2 3M12 17l-1.2 3M16 17l-1.2 3" stroke="#4f8fe0" stroke-width="2" stroke-linecap="round"/></svg>',
+  snow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2" stroke="#5aa2ee" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+};
+const elWx = $('wx');
+elWx.innerHTML = WX_OPTS.map(([k, label]) => `<button class="wb" role="radio" data-w="${k}">${WX_ICON[k]}<span>${label}</span></button>`).join('');
+function markWx() { for (const b of elWx.children) b.setAttribute('aria-checked', String(b.dataset.w === WMODE)); }
+elWx.addEventListener('click', e => {
+  const b = e.target.closest('.wb'); if (!b) return;
+  WMODE = b.dataset.w; store.set('weather', WMODE); markWx();
+  if (WMODE === 'mixed') { G.wT = 0; G.wDur = 6; } else setWeather(WMODE, false);
+  Snd.init(); Music.sync(); Snd.fx(560, .12, { type: 'triangle', vol: .07, to: 760, slide: .08 });
+});
+markWx();
+if (WMODE !== 'mixed') { G.weather = WMODE; W.rain = WEATHER[WMODE].rain; W.snow = WEATHER[WMODE].snow; }
 const how = finePointer ? 'Press Space to jump · press again in the air to double jump' : 'Tap to jump · tap again in the air to double jump';
 $('howto').textContent = how; $('hint').textContent = finePointer ? 'Space to jump · again in the air to double jump' : 'Tap to jump · tap again in the air to double jump';
 resize(); icons(); menuBest(); hud(true); show('sMenu');
